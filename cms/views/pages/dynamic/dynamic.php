@@ -203,7 +203,28 @@ if($order->status == 200){
 
     <div class="row">
 
+
         <?php if (!empty($modules)): ?>
+
+        <form class="row g-2 mb-3 justify-content-end" method="GET">
+            <div class="col-md-3">
+                <label class="form-label mb-1">Desde</label>
+                <input type="date" class="form-control" name="from" value="<?php echo htmlspecialchars($from); ?>">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label mb-1">Hasta</label>
+                <input type="date" class="form-control" name="to" value="<?php echo htmlspecialchars($to); ?>">
+            </div>
+            <?php foreach ($_GET as $key => $value): ?>
+            <?php if (!in_array($key, ['from','to'], true)): ?>
+            <input type="hidden" name="<?php echo htmlspecialchars($key); ?>"
+                value="<?php echo htmlspecialchars($value); ?>">
+            <?php endif; ?>
+            <?php endforeach; ?>
+            <div class="col-md-2 d-flex align-items-end">
+                <button class="btn btn-primary w-100" type="submit">Filtrar</button>
+            </div>
+        </form>
 
         <?php foreach ($modules as $key => $value): $module = $value ?>
 

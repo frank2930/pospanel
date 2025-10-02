@@ -1,60 +1,73 @@
-﻿<?php 
+<?php 
 
 $metric = 0;
 $metric2 = 0;
 $metric3 = 0;
 $content = json_decode($module->content_module);
 
+// echo "<pre>"; print_r($content); echo "</pre>";
+
 $suffix = explode("_", $content->column);
 $suffix = end($suffix);
+
+$from = $_GET['from'] ?? date('Y-m-d');
+$to   = $_GET['to']   ?? date('Y-m-d');
 
 /*=============================================
 Traer info de la métrica
 =============================================*/
 if ($_SESSION["admin"]->id_office_admin > 0) {
     $typemetric = $module->title_module;
-    if ($module->id_page_module == 16) {
-        switch ($typemetric) {
-            case 'total de ventas':
-                $url = $content->table . "?linkTo=status_order,id_office_order&equalTo=Completada," . $_SESSION["admin"]->id_office_admin . "&select=" . $content->column;
-                $url2 = '';
-                break;
-            case 'efectivo':
-                $url = $content->table . "?linkTo=status_order,id_office_order,method_order&equalTo=Completada," . $_SESSION["admin"]->id_office_admin . ",efectivo&select=" . $content->column;
-                $url2 = '';
-                break;
-            case 'transferencia':
-                $url = $content->table . "?linkTo=status_order,id_office_order,method_order&equalTo=Completada," . $_SESSION["admin"]->id_office_admin . ",transferencia&select=" . $content->column;
-                $url2 = '';
-                break;
-            case 'pendiente':
-                $url = $content->table . "?linkTo=status_order,id_office_order,method_order&equalTo=Completada," . $_SESSION["admin"]->id_office_admin . ",pendiente&select=" . $content->column;
-                $url2 = '';
-                break;
+    if ($module->id_page_module === 16) {
+        
+        if($typemetric === 'total de ventas'){
+            $url = $content->table . "?linkTo=date_created_order&between1=".$from ."&between2=".$to."&select=total_order,method_order,status_order,date_created_order,id_office_order";
+            // echo "<pre>"; echo $url; echo "</pre>";
+             $url2 = '';
         }
+        if($typemetric === 'efectivo'){
+            $url = $content->table . "?linkTo=date_created_order&between1=".$from ."&between2=".$to."&linkTo=method_order&equalTo=efectivo&select=total_order,method_order,status_order,date_created_order,id_office_order";
+            // echo "<pre>"; echo $url; echo "</pre>";
+             $url2 = '';
+        }
+        if($typemetric === 'transferencia'){
+            $url = $content->table . "?linkTo=date_created_order&between1=".$from ."&between2=".$to."&linkTo=method_order&equalTo=transferencia&select=total_order,method_order,status_order,date_created_order,id_office_order";
+            // echo "<pre>"; echo $url; echo "</pre>";
+             $url2 = '';
+        }
+        if($typemetric === 'pendiente'){
+            $url = $content->table . "?linkTo=date_created_order&between1=".$from ."&between2=".$to."&linkTo=method_order&equalTo=pendiente&select=total_order,method_order,status_order,date_created_order,id_office_order";
+            // echo "<pre>"; echo $url; echo "</pre>";
+             $url2 = '';
+        }  
+        if ($typemetric == 'diferencia') {
+            $url = $content->table . "?linkTo=date_created_order&between1=".$from ."&between2=".$to."&select=total_order,method_order,status_order,date_created_order,id_office_order";
+            $url2 = $content->table . "?linkTo=date_created_order&between1=".$from ."&between2=".$to."&linkTo=method_order&equalTo=transferencia&select=total_order,method_order,status_order,date_created_order,id_office_order";
+            $response = CurlController::request($url, $method, $fields);
+            $response2 = CurlController::request($url2, $method, $fields);
+        }      
     } else {
         $url = $content->table . "?linkTo=id_office_" . $suffix . "&equalTo=" . $_SESSION["admin"]->id_office_admin . "&select=" . $content->column;
     }
-} else {
-    if ($module->title_module == "ventas" && $module->id_page_module == 16) {
-        $url = $content->table . "?linkTo=status_order&equalTo=Completada&select=" . $content->column;
-    } else {
-        $url = $content->table . "?select=" . $content->column;
-    }
-}
-
+} 
+// else {
+//     if ($module->title_module == "ventas" && $module->id_page_module == 16) {
+//         $url = $content->table . "?linkTo=status_order&equalTo=Completada&select=" . $content->column;
+//     } else {
+//         $url = $content->table . "?select=" . $content->column;
+//     }
+// }
+// echo "<pre>"; echo $url; echo "</pre>";
 $method = "GET";
 $fields = array();
-if ($typemetric == 'diferencia') {
-    $url = $content->table . "?linkTo=status_order,id_office_order&equalTo=Completada," . $_SESSION["admin"]->id_office_admin . "&select=" . $content->column;
-    $url2 = $content->table . "?linkTo=status_order,id_office_order,method_order&equalTo=Completada," . $_SESSION["admin"]->id_office_admin . ",transferencia&select=" . $content->column;
-    $response = CurlController::request($url, $method, $fields);
-    $response2 = CurlController::request($url2, $method, $fields);
-} else {
-    $response = CurlController::request($url, $method, $fields);
-    $response2 = CurlController::request($url2, $method, $fields);
-}
-if ($response->status == 200 & $response2->status == 200) {
+$response = CurlController::request($url, $method, $fields);
+$response2 = CurlController::request($url2, $method, $fields);
+
+
+// echo $url;
+// echo "<pre>"; print_r ($response); echo "</pre>";    
+// echo "<pre>"; print_r ($response2); echo "</pre>";
+if ($response->status == 200 && $response2->status == 200) {
     /*=============================================
     Sumar valores
     =============================================*/
@@ -62,10 +75,16 @@ if ($response->status == 200 & $response2->status == 200) {
         foreach (json_decode(json_encode($response->results), true) as $value) {
             $metric += $value[$content->column];
         }
+        echo $metric .'<br>';
         foreach (json_decode(json_encode($response2->results), true) as $value) {
             $metric2 += $value[$content->column];
         }
+        echo $metric2;
+        // foreach (json_decode(json_encode($response->results), true) as $value) {
+        //     $metric += $value[$content->column];
+        // }
         $metric3 = $metric - $metric2;
+        echo 'm3'.$metric3;
     }
 } else {
     /*=============================================
@@ -79,8 +98,32 @@ if ($response->status == 200 & $response2->status == 200) {
     Sumar valores
     =============================================*/
     if ($content->type == "add") {
-        foreach (json_decode(json_encode($response->results), true) as $value) {
-            $metric += $value[$content->column];
+        // echo "<pre>";print_r ($response->results);  echo "</pre>";
+        if($typemetric === 'total de ventas'){
+            foreach ($response->results as $item) {
+                    $metric += $item->total_order;
+            }
+        }
+        if($typemetric === 'efectivo'){
+            foreach ($response->results as $item) {
+                if ($item->method_order === "efectivo") {
+                    $metric += $item->total_order;
+                }
+            }
+        }
+        if($typemetric === 'transferencia'){
+            foreach ($response->results as $item) {
+                if ($item->method_order === "transferencia") {
+                    $metric += $item->total_order;
+                }
+            }
+        }
+        if($typemetric === 'pendiente'){
+            foreach ($response->results as $item) {
+                if ($item->method_order === "pendiente") {
+                    $metric += $item->total_order;
+                }
+            }
         }
     }
 
@@ -94,6 +137,9 @@ if ($response->status == 200 & $response2->status == 200) {
         }
         $metric = $metric / $total;
     }
+}
+if ($response->status == 404 || $response2->status == 404) {
+    // echo "error";
 }
 ?>
 <div
