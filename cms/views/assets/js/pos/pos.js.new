@@ -1,0 +1,476 @@
+/*=============================================
+JD SLIDER
+=============================================*/
+
+$('.jd-slider').jdSlider({
+  wrap: '.slide-inner',
+  slideShow: 4,
+  slideToScroll: 2,
+  isLoop: true,
+  responsive: [
+    {
+      viewSize: 768,
+      settings: {
+        slideShow: 1,
+        slideToScroll: 1,
+      },
+    },
+  ],
+});
+
+/*=============================================
+Auto-seleccionar primer cliente al cargar
+=============================================*/
+
+$(function () {
+  var $client = $('#clientList');
+  if ($client.length && (!$client.val() || $client.val() === '')) {
+    var $first = $client.find('option[value!=""]').first();
+    if ($first.length) {
+      $client.val($first.val()).trigger('change');
+    }
+  }
+});
+
+/*=============================================
+CARGAR MÁS PRODUCTOS
+=============================================*/
+
+$(document).on('click', '#loadPageProducts', function () {
+  if (
+    Number($('#currentPageProducts').val()) <
+    Number($('#totalPagesProducts').val())
+  ) {
+    var nextPage = Number($('#currentPageProducts').val()) + 1;
+
+    if (Number($('#totalPagesProducts').val()) == nextPage) {
+      $('#loadPageProducts').addClass('d-none');
+      $('#loadPageProducts').removeClass('d-block');
+    }
+
+    $('#currentPageProducts').val(nextPage);
+
+    var limit = Number($('#limitProduct').val());
+    var startAt = nextPage * limit - limit;
+    var category = $('#filterByCategory').val();
+    var search = $('#searchProduct').val();
+
+    loadMoreProducts(limit, startAt, category, search);
+  } else {
+    $('#loadPageProducts').addClass('d-none');
+    $('#loadPageProducts').removeClass('d-block');
+  }
+});
+
+/*=============================================
+FILTRAR PRODUCTOS POR CATEGORÍAS
+=============================================*/
+
+$(document).on('click', '.loadCategory', function () {
+  var category = $(this).attr('idCategory');
+  $('#filterByCategory').val(category);
+
+  var limit = Number($('#limitProduct').val());
+  var startAt = 0;
+  $('#currentPageProducts').val(1);
+  var search = $('#searchProduct').val();
+
+  loadMoreProducts(limit, startAt, category, search);
+});
+
+/*=============================================
+FILTRAR PRODUCTOS POR BÚSQUEDA
+=============================================*/
+
+$(document).on('keyup', '#searchProduct', function () {
+  var search = $(this).val();
+
+  var limit = Number($('#limitProduct').val());
+  var startAt = 0;
+  $('#currentPageProducts').val(1);
+  var category = $('#filterByCategory').val();
+
+  loadMoreProducts(limit, startAt, category, search);
+});
+
+/*=============================================
+FUNCIÓN PARA CARGAR MÁS PRODUCTOS
+=============================================*/
+
+function loadMoreProducts(limit, startAt, category, search) {
+  if (search == '') {
+    fncSweetAlert('loading', 'Cargando productos...', '');
+  }
+
+  var data = new FormData();
+  data.append('limit', limit);
+  data.append('startAt', startAt);
+  data.append('category', category);
+  data.append('search', search);
+  data.append('idOffice', $('#idOffice').val());
+
+  $.ajax({
+    url: '/ajax/pos.ajax.php',
+    method: 'POST',
+    data: data,
+    contentType: false,
+    cache: false,
+    processData: false,
+    dataType: 'json',
+    success: function (response) {
+      // Asegurar objeto JSON aunque el servidor no envíe header JSON
+      let resp = response;
+      if (typeof resp === 'string') {
+        try {
+          resp = JSON.parse(resp);
+        } catch (e) {
+          resp = { htmlProducts: resp, totalPagesProducts: 0 };
+        }
+      }
+
+      if (resp && resp.htmlProducts !== undefined) {
+        if (startAt == 0) {
+          $('.viewProducts').html(resp.htmlProducts);
+        } else {
+          $('.viewProducts').append(resp.htmlProducts);
+        }
+
+        if (
+          resp.totalPagesProducts > 1 &&
+          $('#currentPageProducts').val() < resp.totalPagesProducts
+        ) {
+          $('#loadPageProducts').removeClass('d-none');
+          $('#loadPageProducts').addClass('d-block');
+        }
+
+        if (
+          resp.totalPagesProducts <= 1 &&
+          $('#currentPageProducts').val() == 1
+        ) {
+          $('#loadPageProducts').addClass('d-none');
+          $('#loadPageProducts').removeClass('d-block');
+        }
+      }
+
+      fncSweetAlert('close', '', '');
+    },
+  });
+}
+
+/*=============================================
+CREAR NUEVA ÓRDEN
+=============================================*/
+
+$(document).on('click', '.newOrder', function () {
+  if ($('#orderHeader').attr('mode') == 'on') {
+    if ($('#clientList').val() == '') {
+      fncToastr(
+        'error',
+        'Antes de crear otra orden, agregue cliente a la orden actual'
+      );
+
+      return;
+    }
+  }
+
+  if ($('#idOffice').val() > 0) {
+    var data = new FormData();
+    data.append('order', 'new');
+    data.append('idOffice', $('#idOffice').val());
+    data.append('seller', $('#seller').attr('idAdmin'));
+    data.append('token', localStorage.getItem('tokenAdmin'));
+
+    $.ajax({
+      url: '/ajax/pos.ajax.php',
+      method: 'POST',
+      data: data,
+      contentType: false,
+      cache: false,
+      processData: false,
+      success: function (response) {
+        if (response == 'current cash error') {
+          fncToastr('error', 'No hay caja abierta el día de hoy');
+
+          return;
+        } else if (response == 'yesterday cash error') {
+          fncToastr('error', 'No ha cerrado caja del día anterior');
+
+          return;
+        } else if (response == 'logout') {
+          fncSweetAlert(
+            'error',
+            'Token vencido, debe iniciar sesión nuevamente',
+            setTimeout(() => {
+              window.location = '/logout';
+            }, 1250)
+          );
+        } else {
+          if (JSON.parse(response).type == 'new') {
+            fncToastr('success', 'Orden creada con éxito');
+          }
+
+          $('.removeOrder').attr(
+            'idOrder',
+            JSON.parse(response).transaction_order
+          );
+
+          /*=============================================
+	   				Organizamos cabecera de la orden 
+	   				=============================================*/
+
+          $('#orderHeader').attr('mode', 'on');
+          $('#orderHeader').attr('idOrder', JSON.parse(response).id_order);
+          $('#orderHeader').removeClass('bg-light');
+          $('#orderHeader').addClass('backColor');
+          $('#orderHeader h6').html(
+            'Orden # ' + JSON.parse(response).transaction_order
+          );
+
+          /*=============================================
+	   				Habilitamos la opción de agregar cliente 
+	   				=============================================*/
+
+          $('#addClient').removeClass('d-none');
+
+          /*=============================================
+	   				Habilitar módulo de productos añadidos
+	   				=============================================*/
+
+          $('#countProduct').removeClass('bg-light');
+          $('#countProduct').addClass('backColor');
+          $('#cleanListProduct').removeClass('d-none');
+          $('#cleanListProduct').attr('idOrder', JSON.parse(response).id_order);
+          $('#addProduct').html('');
+
+          /*=============================================
+	   				Habilitar módulo de totales
+	   				=============================================*/
+
+          $('#granTotal').removeClass('bg-light');
+          $('#granTotal').addClass('bg-blue');
+
+          /*=============================================
+	   				Habilitar métodos de pago
+	   				=============================================*/
+
+          $('#payMethods').show();
+        }
+      },
+    });
+  } else {
+    fncToastr('error', 'Asignar sucursal a esta orden');
+  }
+});
+
+/*=============================================
+Elegir Cliente
+=============================================*/
+
+$(document).on('change', '#clientList', function () {
+  updateOrder();
+});
+
+/*=============================================
+Agregar nuevo Cliente
+=============================================*/
+
+$(document).on('click', '#addClient', function () {
+  $('#modalClient').modal('show');
+
+  $('#modalClient').on('shown.bs.modal', function () {
+    $('.alertClient').remove();
+
+    /*=============================================
+    	variables formulario de cliente
+    	=============================================*/
+
+    var name_client = '';
+    var surname_client = '';
+    var dni_client = '';
+    var email_client = '';
+    var phone_client = '';
+    var address_client = '';
+
+    /*=============================================
+    	Capturamos cambios en el formulario de cliente
+    	=============================================*/
+
+    $('.changeFormClient').change(function () {
+      name_client = $('#name_client').val();
+      surname_client = $('#surname_client').val();
+      dni_client = $('#dni_client').val();
+      email_client = $('#email_client').val();
+      phone_client = $('#phone_client').val();
+      address_client = $('#address_client').val();
+    });
+
+    /*=============================================
+    	guardar formulario de cliente
+    	=============================================*/
+
+    $('#btnAddClient').click(function () {
+      if (
+        name_client != '' &&
+        surname_client != '' &&
+        dni_client != '' &&
+        email_client != '' &&
+        phone_client != '' &&
+        address_client != ''
+      ) {
+        var data = new FormData();
+        data.append('name_client', name_client);
+        data.append('surname_client', surname_client);
+        data.append('dni_client', dni_client);
+        data.append('email_client', email_client);
+        data.append('phone_client', phone_client);
+        data.append('address_client', address_client);
+        data.append('idOffice', $('#idOffice').val());
+        data.append('token', localStorage.getItem('tokenAdmin'));
+
+        $.ajax({
+          url: '/ajax/pos.ajax.php',
+          method: 'POST',
+          data: data,
+          contentType: false,
+          cache: false,
+          processData: false,
+          success: function (response) {
+            if (response == 'logout') {
+              fncSweetAlert(
+                'error',
+                'Token vencido, debe iniciar sesión nuevamente',
+                setTimeout(() => {
+                  window.location = '/logout';
+                }, 1250)
+              );
+            } else {
+              $('#clientList').append(`
+
+		    					<option value="${response}" selected>${name_client} ${surname_client} ${dni_client}</option>
+
+		    				 `);
+
+              $('#modalClient').modal('hide');
+
+              fncToastr('success', 'El cliente se ha agregado con éxito');
+
+              updateOrder();
+            }
+          },
+        });
+      } else {
+        $(this)
+          .parent()
+          .parent()
+          .before(
+            `<div class="alert alert-danger rounded mx-3 alertClient">No pueden ir campos vacíos </div>`
+          );
+      }
+    });
+  });
+
+  // $("#modalPayMethod").modal("show");
+});
+
+
+/*=============================================
+Opciones de producto (sabores y toppings)
+==============================================*/
+
+const attrLoadingHtml =
+  '<div class="col"><div class="d-flex align-items-center text-muted small"><div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div><span>Cargando Sabores...</span></div></div>';
+const toppingLoadingHtml =
+  '<div class="col"><div class="d-flex align-items-center text-muted small"><div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div><span>Cargando toppings...</span></div></div>';
+
+$(document).on('show.bs.modal', '#modalOptions', function () {
+  const $modal = $(this);
+  const requiresAttr = String($modal.data('requiresAttr')) === '1';
+  const requiresTopping = String($modal.data('requiresTopping')) === '1';
+  const idOffice = $('#idOffice').val() || '';
+  const $title = $modal.find('.modal-title');
+
+  if (requiresAttr && requiresTopping) {
+    $title.text('Seleccionar sabores y toppings');
+  } else if (requiresAttr) {
+    $title.text('Seleccionar sabores');
+  } else if (requiresTopping) {
+    $title.text('Seleccionar toppings');
+  } else {
+    $title.text('Seleccionar opciones');
+  }
+
+  const $attrSection = $modal.find('#attrSection');
+  const $attrList = $modal.find('#attrList');
+  const $toppingSection = $modal.find('#toppingSection');
+  const $toppingList = $modal.find('#toppingList');
+  if (requiresAttr) {
+    $attrSection.removeClass(''d-none'');
+    $attrList.html(attrLoadingHtml);
+    $.ajax({
+      url: ''/ajax/pos.ajax.php'',
+      method: ''POST'',
+      data: { getAttributes: 1, idOffice: idOffice },
+      dataType: ''json'',
+      success: function (res) {
+        let html = '';
+        if (res && typeof res === ''object'' && ''html'' in res) {
+          html = res.html;
+        } else if (typeof res === ''string'') {
+          try {
+            const j = JSON.parse(res);
+            html = j.html || '';
+          } catch (e) {
+            html = res;
+          }
+        }
+        $attrList.html(
+          html ||
+            ''<div class="col"><div class="text-muted small">No hay sabores disponibles</div></div>''
+        );
+      },
+      error: function () {
+        $attrList.html(
+          ''<div class="col"><div class="text-muted small">No se pudo cargar sabores</div></div>''
+        );
+      },
+    });
+  } else {
+    $attrSection.addClass(''d-none'');
+    $attrList.empty();
+  }
+  if (requiresTopping) {
+    $toppingSection.removeClass(''d-none'');
+    $toppingList.html(toppingLoadingHtml);
+    $.ajax({
+      url: ''/ajax/pos.ajax.php'',
+      method: ''POST'',
+      data: { getToppings: 1, idOffice: idOffice },
+      dataType: ''json'',
+      success: function (res) {
+        let html = '';
+        if (res && typeof res === ''object'' && ''html'' in res) {
+          html = res.html;
+        } else if (typeof res === ''string'') {
+          try {
+            const j = JSON.parse(res);
+            html = j.html || '';
+          } catch (e) {
+            html = res;
+          }
+        }
+        $toppingList.html(
+          html ||
+            ''<div class="col"><div class="text-muted small">No hay toppings disponibles</div></div>''
+        );
+      },
+      error: function () {
+        $toppingList.html(
+          ''<div class="col"><div class="text-muted small">No se pudo cargar toppings</div></div>''
+        );
+      },
+    });
+  } else {
+    $toppingSection.addClass(''d-none'');
+    $toppingList.empty();
+  }
+});

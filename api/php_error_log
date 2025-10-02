@@ -1,0 +1,385 @@
+[01-Sep-2025 22:49:00 Europe/Berlin] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\pos\api\models\connection.php on line 56
+[17-Sep-2025 08:46:25 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:46:31 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:46:34 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:46:48 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:48:25 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:48:39 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:48:51 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:48:53 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:49:27 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:49:41 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:49:45 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:49:47 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:49:51 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:50:01 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:50:38 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:51:04 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:53:33 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:53:41 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:54:59 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:56:27 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:56:59 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:58:49 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 08:59:39 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:00:31 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:02:02 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:10:20 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:10:47 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:10:49 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:11:39 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:13:19 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:13:21 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:13:44 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:19:28 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:29:37 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:39:09 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:40:25 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:40:54 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[17-Sep-2025 09:42:39 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '0' for key 'PRIMARY' in C:\xampp\htdocs\pos\api\models\post.model.php:39
+Stack trace:
+#0 C:\xampp\htdocs\pos\api\models\post.model.php(39): PDOStatement->execute()
+#1 C:\xampp\htdocs\pos\api\controllers\post.controller.php(20): PostModel::postData('sales', Array)
+#2 C:\xampp\htdocs\pos\api\routes\services\post.php(112): PostController::postData('sales', Array)
+#3 C:\xampp\htdocs\pos\api\routes\routes.php(83): include('C:\\xampp\\htdocs...')
+#4 C:\xampp\htdocs\pos\api\controllers\routes.controller.php(13): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\pos\api\index.php(29): RoutesController->index()
+#6 {main}
+  thrown in C:\xampp\htdocs\pos\api\models\post.model.php on line 39
+[25-Sep-2025 08:38:46 Europe/Berlin] PHP Warning:  Undefined array key 0 in C:\xampp\htdocs\pos\api\models\connection.php on line 108
+[25-Sep-2025 08:40:00 Europe/Berlin] PHP Warning:  Undefined array key 0 in C:\xampp\htdocs\pos\api\models\connection.php on line 108
+[25-Sep-2025 08:41:00 Europe/Berlin] PHP Warning:  Undefined array key 0 in C:\xampp\htdocs\pos\api\models\connection.php on line 108
+[25-Sep-2025 08:41:40 Europe/Berlin] PHP Warning:  Undefined array key 0 in C:\xampp\htdocs\pos\api\models\connection.php on line 108
