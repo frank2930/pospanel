@@ -197,16 +197,23 @@ if($order->status == 200){
     $order = null;
 }
 
+/*=============================================
+Definir fechas por defecto
+=============================================*/
+
+$from = $_POST['from'] ?? date('Y-m-d');
+$to   = $_POST['to']   ?? date('Y-m-d');
+
 ?>
 
 <div class="container-fluid py-3 p-lg-4">
 
-    <div class="row">
+    <div class="row mt-n3">
 
 
-        <?php if (!empty($modules)): ?>
+        <?php if (!empty($modules) && $page->results[0]->id_page == 16): ?>
 
-        <form class="row g-2 mb-3 justify-content-end" method="GET">
+        <form class="row g-2 mb-2 justify-content-end" method="GET">
             <div class="col-md-3">
                 <label class="form-label mb-1">Desde</label>
                 <input type="date" class="form-control" name="from" value="<?php echo htmlspecialchars($from); ?>">
@@ -225,6 +232,10 @@ if($order->status == 200){
                 <button class="btn btn-primary w-100" type="submit">Filtrar</button>
             </div>
         </form>
+
+        <?php endif; ?>
+
+        <?php if (!empty($modules)): ?>
 
         <?php foreach ($modules as $key => $value): $module = $value ?>
 

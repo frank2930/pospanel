@@ -344,8 +344,9 @@ class DynamicTablesController{
 										$method = "GET";
 										$array = array();
 
-										$urlPage = CurlController::request($url,$method,$fields)->results[0]->url_page;
-										$suffixModule = CurlController::request($url,$method,$fields)->results[0]->suffix_module;
+										$relationData = CurlController::request($url,$method,$fields)->results[0];
+										$urlPage = $relationData->url_page;
+										$suffixModule = $relationData->suffix_module;
 
 										$url = $item->matrix_column.'?linkTo=id_'.$suffixModule."&equalTo=".$value[$item->title_column];
 										$relation = CurlController::request($url,$method,$fields);

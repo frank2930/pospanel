@@ -84,6 +84,18 @@ if($('.datetimepicker').length > 0){
     format:'Y-m-d H:i'
   })
 
+  /*=============================================
+  Inicializar date_start_cash con fecha actual
+  =============================================*/
+
+  if($('input[name="date_start_cash"]').length > 0){
+    var today = new Date();
+    var dateString = today.getFullYear() + '-' +
+                     String(today.getMonth() + 1).padStart(2, '0') + '-' +
+                     String(today.getDate()).padStart(2, '0');
+    $('input[name="date_start_cash"]').val(dateString);
+  }
+
 }
 
 /*=============================================

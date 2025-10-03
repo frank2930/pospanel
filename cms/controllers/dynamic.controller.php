@@ -67,12 +67,43 @@ class DynamicController{
 									fncMatPreloader("off");
 									fncFormatInputs();
 								    fncSweetAlert("success","El registro ha sido actualizado con éxito", setTimeout(()=>window.location="/'.$module->url_page.'",1000));
-									
+
 
 								</script>
 
 							';
-							
+
+						}else if(isset($update->results) && strpos($update->results, "token has expired") !== false){
+
+							echo '
+
+								<script>
+
+									fncMatPreloader("off");
+								    fncSweetAlert("error","Tu sesión ha expirado. Por favor inicia sesión nuevamente.", "");
+								    setTimeout(()=>{
+								        localStorage.removeItem("tokenAdmin");
+								        window.location="/salir";
+								    }, 2000);
+
+								</script>
+
+							';
+
+						}else{
+
+							echo '
+
+								<script>
+
+									fncMatPreloader("off");
+								    fncSweetAlert("error","Error al actualizar el registro: '.$update->results.'", "");
+
+
+								</script>
+
+							';
+
 						}
 					}
 				
@@ -111,6 +142,11 @@ class DynamicController{
 
 						$fields["date_created_".$module->suffix_module] = date("Y-m-d");
 
+						// Si es tabla de caja, asignar fecha actual a date_start_cash
+						if($module->suffix_module == "cash" && isset($fields["date_start_cash"])){
+							$fields["date_start_cash"] = date("Y-m-d");
+						}
+
 						$save = CurlController::request($url,$method,$fields);
 
 						if($save->status == 200){
@@ -122,12 +158,43 @@ class DynamicController{
 									fncMatPreloader("off");
 									fncFormatInputs();
 								    fncSweetAlert("success","El registro ha sido guardado con éxito", setTimeout(()=>window.location="/'.$module->url_page.'",1000));
-									
+
 
 								</script>
 
 							';
-							
+
+						}else if(isset($save->results) && strpos($save->results, "token has expired") !== false){
+
+							echo '
+
+								<script>
+
+									fncMatPreloader("off");
+								    fncSweetAlert("error","Tu sesión ha expirado. Por favor inicia sesión nuevamente.", "");
+								    setTimeout(()=>{
+								        localStorage.removeItem("tokenAdmin");
+								        window.location="/salir";
+								    }, 2000);
+
+								</script>
+
+							';
+
+						}else{
+
+							echo '
+
+								<script>
+
+									fncMatPreloader("off");
+								    fncSweetAlert("error","Error al guardar el registro: '.$save->results.'", "");
+
+
+								</script>
+
+							';
+
 						}
 					}
 				

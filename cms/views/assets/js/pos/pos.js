@@ -215,7 +215,7 @@ $(document).on('click', '.newOrder', function () {
           );
 
           /*=============================================
-	   				Organizamos cabecera de la orden 
+	   				Organizamos cabecera de la orden
 	   				=============================================*/
 
           $('#orderHeader').attr('mode', 'on');
@@ -227,8 +227,18 @@ $(document).on('click', '.newOrder', function () {
           );
 
           /*=============================================
-	   				Habilitamos la opción de agregar cliente 
+	   				Seleccionar automáticamente el primer cliente
 	   				=============================================*/
+
+          // Usar setTimeout para asegurar que Select2 esté listo
+          setTimeout(function() {
+            var firstClientValue = $('#clientList option:eq(1)').val();
+            if (firstClientValue) {
+              $('#clientList').val(firstClientValue).trigger('change').prop('disabled', true);
+            } else {
+              $('#clientList').val(null).trigger('change').prop('disabled', true);
+            }
+          }, 100);
 
           $('#addClient').removeClass('d-none');
 

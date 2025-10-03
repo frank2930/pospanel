@@ -50,14 +50,7 @@ if ($_SESSION["admin"]->id_office_admin > 0) {
         $url = $content->table . "?linkTo=id_office_" . $suffix . "&equalTo=" . $_SESSION["admin"]->id_office_admin . "&select=" . $content->column;
     }
 } 
-// else {
-//     if ($module->title_module == "ventas" && $module->id_page_module == 16) {
-//         $url = $content->table . "?linkTo=status_order&equalTo=Completada&select=" . $content->column;
-//     } else {
-//         $url = $content->table . "?select=" . $content->column;
-//     }
-// }
-// echo "<pre>"; echo $url; echo "</pre>";
+
 $method = "GET";
 $fields = array();
 $response = CurlController::request($url, $method, $fields);
@@ -75,18 +68,14 @@ if ($response->status == 200 && $response2->status == 200) {
         foreach (json_decode(json_encode($response->results), true) as $value) {
             $metric += $value[$content->column];
         }
-        echo $metric .'<br>';
+
         foreach (json_decode(json_encode($response2->results), true) as $value) {
             $metric2 += $value[$content->column];
         }
-        echo $metric2;
-        // foreach (json_decode(json_encode($response->results), true) as $value) {
-        //     $metric += $value[$content->column];
-        // }
+
         $metric3 = $metric - $metric2;
-        echo 'm3'.$metric3;
     }
-} else {
+}elseif ($response->status == 200 || $response2->status == 200) {
     /*=============================================
     Total de valores
     =============================================*/
@@ -101,26 +90,35 @@ if ($response->status == 200 && $response2->status == 200) {
         // echo "<pre>";print_r ($response->results);  echo "</pre>";
         if($typemetric === 'total de ventas'){
             foreach ($response->results as $item) {
+                if ($item->date_created_order >= $from &&
+                    $item->date_created_order <= $to) {
                     $metric += $item->total_order;
+                }
             }
         }
         if($typemetric === 'efectivo'){
             foreach ($response->results as $item) {
-                if ($item->method_order === "efectivo") {
+                if ($item->method_order === "efectivo" &&
+                    $item->date_created_order >= $from &&
+                    $item->date_created_order <= $to) {
                     $metric += $item->total_order;
                 }
             }
         }
         if($typemetric === 'transferencia'){
             foreach ($response->results as $item) {
-                if ($item->method_order === "transferencia") {
+                if ($item->method_order === "transferencia" &&
+                    $item->date_created_order >= $from &&
+                    $item->date_created_order <= $to) {
                     $metric += $item->total_order;
                 }
             }
         }
         if($typemetric === 'pendiente'){
             foreach ($response->results as $item) {
-                if ($item->method_order === "pendiente") {
+                if ($item->method_order === "pendiente" &&
+                    $item->date_created_order >= $from &&
+                    $item->date_created_order <= $to) {
                     $metric += $item->total_order;
                 }
             }
@@ -138,8 +136,8 @@ if ($response->status == 200 && $response2->status == 200) {
         $metric = $metric / $total;
     }
 }
-if ($response->status == 404 || $response2->status == 404) {
-    // echo "error";
+if (($response->status == 404 || $response2->status == 404) && isset($_POST['from'])) {
+    echo "<script>fncToastr('error', 'No hay información disponible para las fechas seleccionadas.');</script>";
 }
 ?>
 <div
